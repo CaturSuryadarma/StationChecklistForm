@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Station Checklist (Offline)</title>
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light;--bg:#eaf4fb;--card:#fff;--tx:#0a1b2d;--mu:#41576b;--bd:#aac5da;--pr:#0a6ea8;--y:#0b8a43;--n:#d1242f;--a:#56677a;--band:#00aeef}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#07131f;--card:#0f2234;--tx:#f2f8fc;--mu:#a9bfd1;--bd:#2c4a63;--pr:#52cdf5;--y:#4fd484;--n:#ff7b82;--a:#a9b8c8}}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.4 -apple-system,Segoe UI,Roboto,Arial,sans-serif}
+#app{max-width:720px;margin:0 auto;padding:10px 12px 90px}
+.top{position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);z-index:5;padding:8px 0;border-bottom:1px solid var(--bd)}
+.top h1{font-size:16px;margin:0 0 6px}.tabs{display:flex;gap:6px}
+.tab{flex:1;padding:8px;border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:8px;font-size:13px}
+.tab.on{background:var(--pr);color:#fff;border-color:var(--pr)}
+.prog{font-size:12px;color:var(--mu);margin-top:6px}.bar{height:5px;background:var(--bd);border-radius:3px;margin-top:3px}.bar i{display:block;height:100%;background:var(--y);border-radius:3px;width:0}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:10px;margin:10px 0}
+h2{font-size:14px;margin:18px 0 6px;padding:7px 10px;background:var(--band);color:#00263a;border-radius:6px}
+h3{font-size:13px;margin:4px 0 6px;color:var(--pr)}
+label{display:block;font-size:12px;color:var(--mu);margin:6px 0 2px}
+input,textarea{width:100%;padding:8px;border:1px solid var(--bd);border-radius:6px;background:var(--bg);color:var(--tx);font:inherit}
+.g3{display:grid;grid-template-columns:1fr 1fr;gap:6px}.g3 .w{grid-column:1/3}
+.it{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:10px;margin:8px 0}
+.q{white-space:pre-line}.n{font-weight:700;color:var(--pr);margin-right:4px}
+.ref{font-size:12px;color:var(--mu);white-space:pre-line;margin-top:3px}
+.seg{display:flex;gap:6px;margin-top:8px}.seg.s{margin-top:2px}
+.b{flex:1;padding:9px 0;border:1.5px solid var(--bd);background:transparent;color:var(--tx);border-radius:8px;font-weight:600;font-size:14px}
+.b.on.Y{background:var(--y);border-color:var(--y);color:#fff}.b.on.N{background:var(--n);border-color:var(--n);color:#fff}.b.on.A{background:var(--a);border-color:var(--a);color:#fff}
+.sub{display:flex;align-items:center;gap:8px;margin-top:8px}.sub span{flex:1.3;font-size:13px}.sub .seg{flex:1.7;margin:0}
+.nt{margin-top:8px;font-size:13px;min-height:38px}
+.mini{font-size:12px;border:0;background:none;color:var(--pr);padding:6px 0;margin-right:12px}
+.act{position:fixed;left:0;right:0;bottom:0;padding:10px 12px calc(10px + env(safe-area-inset-bottom,0px));background:var(--bg);border-top:1px solid var(--bd);display:flex;gap:8px;z-index:6}
+.act button{flex:1;padding:12px;border-radius:10px;border:1px solid var(--bd);background:var(--card);color:var(--tx);font-weight:600;font-size:14px}
+.act .p{background:var(--pr);color:#fff;border-color:var(--pr);flex:2}
+.ph{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;align-items:center}.th{position:relative}.th img{width:64px;height:64px;object-fit:cover;border-radius:6px;border:1px solid var(--bd);display:block}.th button{position:absolute;top:-7px;right:-7px;width:22px;height:22px;border-radius:50%;border:0;background:var(--n);color:#fff;font-size:14px;line-height:1;padding:0}label.mini{cursor:pointer}.chips{display:flex;gap:6px;overflow-x:auto;padding:8px 0 2px;-webkit-overflow-scrolling:touch}.chip{flex:0 0 auto;padding:7px 11px;border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:16px;font-size:13px;white-space:nowrap}.chip.on{background:var(--pr);color:#fff;border-color:var(--pr)}.chip small{opacity:.75;margin-left:3px}.chip.done{border-color:var(--y)}
+.top{background:linear-gradient(135deg,#052f55,#0a6ea8 62%,#00a3b4);color:#fff;margin:-10px -12px 0;padding:10px 12px 6px;border:0;box-shadow:0 2px 8px rgba(0,40,80,.25)}
+.top h1{font-size:16px;color:#fff;letter-spacing:.2px}
+.tab{background:rgba(255,255,255,.14);color:#fff;border:1.5px solid rgba(255,255,255,.45);font-weight:600}
+.tab.on{background:#fff;color:#052f55;border-color:#fff}
+.prog{color:#e3f6fd}.bar{background:rgba(255,255,255,.3)}.bar i{background:#7cf0a9}
+.chip{background:rgba(255,255,255,.14);color:#fff;border:1.5px solid rgba(255,255,255,.4);font-weight:600}
+.chip.on{background:#fff;color:#052f55;border-color:#fff}
+.chip.done{border-color:#7cf0a9}
+h2{background:#00aeef;color:#00263a;font-size:15px;font-weight:800;border-left:6px solid #052f55}
+.card,.it{border:1.5px solid var(--bd);box-shadow:0 1px 3px rgba(5,47,85,.08)}
+.it{border-left:5px solid var(--pr)}
+.b{border:2px solid var(--bd);font-weight:700}
+.act{background:var(--card);box-shadow:0 -2px 8px rgba(5,47,85,.12)}
+.act .p{background:linear-gradient(135deg,#0a6ea8,#00a3b4);border:0}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .b.on.Y,:root:not([data-theme="light"]) .b.on.N,:root:not([data-theme="light"]) .b.on.A{color:#04121e}}
+#pv{display:none}
+@media print{
+@page{size:A4;margin:10mm 10mm 16mm}
+html,body{margin:0;overflow:visible}body{background:#fff;color:#000}#app,.act{display:none!important}#pv{display:block;width:184mm;max-width:none;margin:0;overflow:visible;font:9pt Arial,sans-serif;color:#000;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+#pv .hd{text-align:center;margin-bottom:8px}#pv .hd b{display:block}#pv .gi{font-style:italic;color:#00749a;font-size:11pt}
+#pv table{width:100%;border-collapse:collapse;margin-bottom:8px}#pv td,#pv th{border:1px solid #000;padding:2px 4px;vertical-align:top;font-size:8pt}
+#pv th{background:#d9d9d9}#pv tr{page-break-inside:avoid}#pv .c{text-align:center;width:28px}#pv .no{width:24px;text-align:center}
+#pv .band td{background:#00aeef;font-weight:700;border:0}#pv h4{margin:8px 0 2px;font-size:10pt}#pv .l{font-weight:700;width:30%;background:#fff}
+#pv .ft{position:fixed;bottom:0;left:0;width:184mm;display:flex;justify-content:space-between;font-size:9pt}
+#pv .pre{white-space:pre-line}
+#pv table{table-layout:fixed}
+#pv td,#pv th{word-wrap:break-word;padding:3px 5px}
+#pv .c{width:auto;text-align:center;font-size:11pt;font-weight:700}
+#pv .no{width:auto;text-align:center;font-weight:700}
+#pv .l{width:auto}
+#pv .band{background:#00aeef;color:#000;font-weight:700;font-size:9pt;padding:2px 5px;page-break-after:avoid}
+#pv .fl{font-size:7pt;font-style:italic;font-weight:700;margin-bottom:1px;page-break-after:avoid}
+#pv h4{page-break-after:avoid;margin:10px 0 2px}
+#pv .tt{font-size:12pt}
+}
+</style></head><body>
+<div id="app"></div><div id="pv"></div>
+<script>
+const T=(q,r)=>[q,r||'ISM 2.1.2\nSPTM 2.3.1.2','Interview responsible manager to verifying training requirements & training record personnel examined',['(i) Safety Management System','(ii) Human Factor','(iii) First Aid and Emergency Action','(iv) Duty Security']];
+const F5=['(i) Passenger Services;','(ii) Ramp Services;','(iii) Load Control;','(iv) Aircraft Refuelling (jika applicable)','(v) Aircraft Ground de-/anti-icing (jika applicable)'],R5='SPTM 2.1\nISM GRH 2.1.1\nISM GRH 2.2.3',IM='Interview responsible manager to verifying & training record personnel examined',OI='Observe & Interview the personnel';
+const D=(a)=>a.map(x=>[x[0],'',x[1]||'']);
+const FORMS=[{id:'a',name:'Station Inspection',title:'STATION INSPECTION CHECKLIST',secs:[
+{t:'C. Required Documentation from Ground Service Provider',k:'d',items:D([['Training Record and Personnel Certificate','FOO License, LOA Briefing / Dispatch LHA, Mandatory Training, CoC'],['Updated GA Manuals for Station','GOM Ch, 12.2.4'],['GSE Maintenance Program','PMS, PMI (monthly, yearly)'],['GSE Availibility & Serviceability Record','GSE Daily Checklist']])},
+{t:'D. Required Documentation from GA Management',k:'d',items:D([['Updated GA Manuals for Station','OM-A Ch. 2.2.1'],['Updated Local ERP'],['Updated GA Notices Consisting of Warnings and / or New Regulations','Operational Notice'],['Safety Meeting / Weekly Briefing Records','Sharepoint GA Station'],['Monthly Surveillance Program (Safety Checklist) Record','Sharepoint GA Station']])},
+{t:'E. Desktop Checklist – Station Management',k:'c',items:[
+['Are documents and records retained, disposed, stored, and managed properly','GOM 12.2.3','Check the updated manual list'],
+['Are the all operation SLA monitoring are conducted accordingly to all provider','GOM 1.3.10\nSQM 6.2','Check SLA monitoring conducted by station'],
+['All related and current stations and operations manuals are distributed to ground handling company (handover record)','GOM 12.2.4,\nStation SOP 400.300.12\nGOM 1.3.10-(b)','Berita acara serah terima dokumen'],
+['All GA operational notices consisting of warnings and/or new regulations and procedures are distributed to ground handling company','GOM 1.3.10-(cc)','Use form handover from Station SOP'],
+['Are there any safety meeting with all related local entities which arranged by Station?','GOM 1.3.10-(f)','weekly / monthly briefing record'],
+['Are local Emergency Plan Response provided by Station updated and managed properly?','GOM 1.3.10-(i)'],
+['Is there any Line of command chart to ensure managerial continuity in the event of management personnel absent from the workplace?','GOM 1.3.15','Local organization chart'],
+['Is GHA surveillance conducted and recorded properly?','GOM 1.7.3','Format available in Sharepoint GA Station'],
+['Has the copy of station personnel record been kept and maintained in station area ?','SPTM 4.4.1'],
+['Has any audit finding has been followed up in timely manner?','GOM 1.3.10-(g)','Check if any audit is conducted since the beginning of the year'],
+['Is the corporate policy available at KK office?','GOM 1.3.10-(h)','Updated Corporate Safety, Security, Quality, and OSHE Policy'],
+['The Station Management conduct monitoring mandatory and non mandatory training of GHA personnel','GOM 1.3.10-(ee)','Crosscheck training record']]},
+{t:'E. Desktop Checklist – Ground Handling Agent',k:'c',items:[
+['The training programs provided by external service provider must be reviewed, updated and in accordance with Garuda Indonesia’s Station Personnel Training Manual to remain update and current.','GOM 1.6\nSQM 5.6.1\nISM GRH 2.1.5','Selected training program record / document periodically reviewed & update'],
+T('Do passenger & baggage handling personnels have completed the following training?'),
+T('Do aircraft loading personnels have completed the following training?'),
+T('Do load control personnels have completed the following training?'),
+T('Do ramp handling personnels have completed the following training?'),
+T('Do airside driver, aircraft pushback, & marshalling personnels have completed the following training?'),
+['Has the ground handling personnel completed Initial training before personnel perform operational duties for this functions:',R5,IM,F5],
+['Has the ground handling personnel completed recurrent training or assessment at least once every 36 months (or as required by regulations)? for this functions:',R5,IM,F5],
+['Has the ground handling personnel completed re-qualification training for personnel who became unqualified before reassignment? for this functions:',R5,IM,F5],
+['Has the training for personnel who perform operational duties in functions within scope ground handling operations:','SPTM 2.1\nISM GRH 2.1.3','Interview responsible manager to verifying training evaluation requirements',['Testing or evaluation through written, oral, or practical;','Demonstration of adequate knowledge, competency, and proficiency in duties, procedures, and equipment operation.']],
+['Check the GHA personnel that receive DG training and Have a LODGA (DOM only) who perform or monitor following function:\n- Passenger & Baggage Handling (spv required LODGA)\n- Load Master / Supervisor (required LODGA)\n- Ramp Handling\n- Loading Operation\n- Load Control (required LODGA)','GOM 1.6.1 ; 1.6.3\nSPTM 2.3.1.2\nSPTM 3.2.3;3.2.4;3.2.5','To include initial training and recurrent training within 24 month of previous training in dangerous goods.\nLODGA requirement for DOM only'],
+['Checklist of personnel who have Certificate of Competence for GSE Operators, Marshaller, Loading Supervisor and Avsec','GOM 1.6.1','check license / certificate of competence'],
+['Are all flight documents retained in operation office no less than 3 months? (including NOTOC for DG & special load)','GOM 12.2.3\nGOM 5.6.4.1','see list of documents in GOM 12.2.3'],
+['Does GHA personnel implement appropriate duty time and adequately staffed when assigned','GOM 1.6.1\nGOM 1.6.3','check SGHA requirement\ncheck Working schedule / rostering'],
+['Check the evidence related to socialization of notices and bulletins consisting of warnings and / or new regulations and procedures are well informed related to GHA personnel','GOM 1.3.10']]},
+{t:'E. Desktop Checklist – GSE Area Maintenance',k:'c',items:[
+['Are visual inspection performed for every GSE prior to being used in daily operation and documented properly','GOM 4.2.7.2','GSE Daily Checklist Record'],
+['Check the GSE Availibity, Serviceability, & Reliability are properly managed and report to GA Station','GOM 4.2.7','Check Reliability including improper tools (chock, cart, hand brake pedals, etc)'],
+['Check the GSE maintenance program for Motorized and Non-Motorized are being conducted and documented properly','GOM 4.2.7.4\nGOM 4.2.7.5','Maintenance Plan, Maintenance Log, PMI record and implemention'],
+['Ensure the tag for Serviceable and Unserviceable have different colors to be identified easily','GOM 4.2.7.3']]}]},
+{id:'b',name:'Station Implementation',title:'STATION IMPLEMENTATION CHECKLIST',secs:[
+{t:'C. Required Documentation',k:'d',items:D([['List of LHA Personnel Record'],['Photo / Evidence of Inspection Finding'],['Evidence for Finding that been Closed on Site']])},
+{t:'D. Implementation Checklist – Line Briefing / Dispatch Area',k:'c',items:[
+['Ensure the Briefing / Dispatch FOO Staff have valid FOO license and LOA Briefing / Dispatch','FOOM 7.8.2'],
+['Ensure the Briefing / Dispatch FOO Staff know and implement the procedures of Briefing and its functions','FOOM 7.8.2\nSOP 340.100.04'],
+['Ensure the Briefing / Dispatch FOO Staff deliver and brief PIC with briefing package which downloaded from CFD Application','SOP 340.100.04'],
+['Ensure Flight Operation Officer (FOO) personnel implement the appropriate duty time','OM-A 7.2.12\nFOOM 3.4','Working schedule or rostering of FOO working under GHA']]},
+{t:'Passenger and Baggage Handling at Check-In Area',k:'c',items:[
+['Ensure the Standard Opening & Closing Check-In Time are conducted as per procedures','GOM 2.1.3.2'],
+['Ensure the Check-In Staff have valid qualification','GOM 1.6.1'],
+['Ensure the Check-In Staff know and implement the procedures of Passenger Profiling and its functions','GOM 2.1.3.4',OI],
+['Ensure the Check-In Staff have ability to identify and handling special categories passenger (Disable, Difabel, Expectant Mother, Deportee, Asylum Seeker, etc)','GOM 2.4',OI],
+['Ensure the Check-In Staff are assigned appropriate person who is seated in emergency exit','GOM 2.1.6.2',OI],
+['Ensure Check-In Staff know the procedure and ability to handle accepting live animals (pets) as checked baggage','GOM 3.3.9',OI],
+['Ensure the notices about Dangerous Goods are forbidden in form of DG sign for transporting abroad an aircraft that are available, prominent, and clearly visible to passenger when Check-In','GOM 2.1.2'],
+['Is IATA DGR Table 2.3.A and operator approval checklist available, updated, and managed appropriately at each Check-In desk?','GOM 9.11','Current Edition of IATA DGR Table 2.3.A and operator approval checklist'],
+['Ensure the Check-In Staff advising passengers of DG limit in ground handling operation','ISM GRH 1.6.7\nGOM 9'],
+['Is at least one copy of DGHM available at Check-In desk area?','GOM 9.12','Current Edition of DGHM']]},
+{t:'Passenger and Baggage Handling at Boarding Gate Area',k:'c',items:[
+['Ensure the Standard Boarding Time are conducted as per procedures','GOM 2.1.7.2'],
+['Ensure the Boarding Staff have valid LHA','GOM 1.6.1'],
+['Ensure the Boarding Staff check the passenger ID with boarding pass prior boarding to aircraft','GOM 2.1.7-(b)'],
+['Ensure the Boarding Staff conduct sweeping baggage procedure prior boarding to aircraft','GOM 2.1.7.1\nGOM 3.1.2.3'],
+['Ensure the Boarding Staff conduct sweeping baggage weighing and inform to Load Control Staff to input the data to the system','GOM 3.1.2.3'],
+['Ensure the Boarding Staff fill the DAA Tag correctly for the purpose of sweeping baggage','GOM 3.1.2.3'],
+['Ensure the Boarding Staff fill the sweeping baggage receipt when conducting sweeping baggage, and then handover it to Ramp Officer','GOM 3.1.2.3'],
+['Ensure the Boarding Staff to accompany passenger during embark / disembark without aerobridge and passenger movement is always under control','GOM 2.1.7.3.1\nGOM 2.3.2.3'],
+['Is IATA DGR Table 2.3.A and operator approval checklist available, updated, and managed appropriately at boarding gate desk?','GOM 9.12','Current Edition of IATA DGR Table 2.3.A and operator approval checklist'],
+['Is at least one copy of DGHM available at boarding gate area?','GOM 9.12','Current Edition of DGHM'],
+['Do boarding gate staff tend to telex to transit / destination station with explanation about quantity, Delivery at Aircraft tag number, and EBT (if any) with copy to telex to Lost and Found Departure Station and JKTLZGA','GOM 3.1.2.3-(j)']]},
+{t:'Baggage Handling at Makeup Area',k:'c',items:[
+['Is the passenger baggage reconciliation procedure being implemented?','GOM 3.5.6'],
+['Ensure the personnel to sort the baggage and place them to cart using the baggage makeup checklist or other appropriate tools','GOM 4.3.5.2'],
+['Ensure the priority baggage being given in a particular attention','GOM 3.2.10'],
+['Ensure the total actual baggage (joining, transit, rush, crew) must be matched with the system','GOM 3.2.8.2'],
+['Any ULD shall be subject to inspection for damage prior to be used and using ULD inspection checklist','GOM 3.2.8.2','Check record and impelementation']]},
+{t:'Ramp Activities',k:'c',items:[
+['Conduct the pre-arrival check parking position are free from FOD, obstacles, and / or spillage','GOM 4.1.2.4'],
+['Ensure the personnel using a sufficient PPE (Ramp Vest, ear plug, glove, etc) when performing their activities at Ramp','GOM 1.10.2'],
+['All GSE are positioned outside Equipment Restraint Area (ERA)','GOM 4.11.1'],
+['Ensure the guidance system is activated and / or marshaller and wingman (if any) are correctly positioned as applicable','GOM 4.11.1'],
+['Does marshaller use the proper hand signals?','GOM 4.10'],
+['Ensure the personnel approach the aircraft until anti-collision collision light have been switched off','GOM 4.11.1\nGOM 4.9.1'],
+['Ensure the aircraft chocked and coned appropriately','GOM 4.11.1\nGOM 4.8\nGOM 4.9'],
+['Ensure the exterior inspection are conducted before positioning passenger boarding bridge or passenger stairs','GOM 4.11.3.2'],
+['Ensure the passenger movement is protected and guided / escorted in walkways when disembarkation between the aircraft and bus or terminal','GOM 2.3.2.3'],
+['Ensure the personnel to avoid driving and park the equipment under the aircraft wing and fuselage (except refueling truck, water, and toilet servicing)','GOM 4.2.6'],
+['Ensure a guide person is ready when GSE docking to the aircraft','GOM 4.2.3'],
+['Does all operational activity at parking aircraft monitored by security GHA?','GOM 4.3.2.8'],
+['Are fire extinguishers fully charged, inspection tags up to date, and within service validity?','GOM 4.3.2.8','Check fire extinguisher present and accessible at ramp & GSE'],
+['Have the Ramp Safety Checklist been completed?','GOM 4.14.5'],
+['Have walkaround inspection are conducted prior to departure?','GOM 4.14.4'],
+['Is a guide person used when positioning catering trucks?','GOM 4.3.2'],
+['Is the Security Item Bag available and properly positioned at specified compartment?','GASP 5.2.2'],
+['Ensure that the stacking procedures for wet cargo / marine product are being implemented','GOM 4.13.13.2'],
+['Ensure that the fuel truck is properly positioned and escape route is not obstructed','GOM 4.6.3'],
+['Ensure the loading process is done in a safe method of lifting, carrying the loads to minimize the strain on the body, prevent damage to the baggage and use aprropriate procedure to the conditions of workplace and personnel’s physical capabilities (if manually lift or carry loads)','GOM 4.13.6',OI],
+['Ensure the motorized GSE (brake, light, etc) are properly serviceable','GOM 4.2.7.2'],
+['Do GSE operator turned off engine once positioned unless required for equipment operation?','GOM 4.2.2','don’t leaves GSE with engine on unattended'],
+['Ensure that there is one personnel who responsible to monitor loading / unloading operations','GOM 4.3.2.2-(e)'],
+['Ensure the baggage and / or cargo are being inspected to identify any leakages or damaging of packaging','GOM 4.3.5'],
+['Are weight and balance calculation based on current aircraft weight and balance data and those calculation are within limit?','GOM 5.1','Observe & Interview personnel'],
+['Ensure carry out load verification prior to finalizing the weight and balance at the completion of loading','GOM 4.13.2.2','Observe & Interview personnel'],
+['Load Control issue new NOTOC, contain update information (DG, Special Load, SECIT, etc) which are designated to be carried in subsequent flight.','GOM 5.6.4.2','Observe & Interview personnel']]},
+{t:'Aerodrome',k:'c',items:[
+['Is the aerodrome equipped with the required category of firefighting service according to standards?','OM-A 9.2.6','Observe & action from station'],
+...['Are emergency access routes to runways, taxiways, and aprons clear and unobstructed?','Are ramp areas clearly marked and free from hazards?','Are parking and staging areas clearly designated?','Are apron and taxiway markings visible and compliant with standards?','Are apron lights working and providing adequate illumination?'].map(q=>[q,'SI 8900-6.15 Ch. II.IV.11','Observe & action from station'])]}
+]}];
+const HF=[['name','Name'],['company','Company'],['address','Adress'],['contact','Contact'],['title','Title']];
+const LB={Y:'Yes',N:'No',A:'N/A'};
+let S={f:0,0:{h:{},v:{},n:{}},1:{h:{},v:{},n:{}}};
+try{const x=localStorage.getItem('stchk1');if(x)S=JSON.parse(x)}catch(e){}
+const sv=()=>{try{localStorage.setItem('stchk1',JSON.stringify(S))}catch(e){}};
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+const cur=()=>S[S.f],F=()=>FORMS[S.f];
+const seg=(k,s)=>`<div class="seg ${s?'s':''}">${['Y','N','A'].map(x=>`<button class="b ${x} ${cur().v[k]==x?'on':''}" data-k="${k}" data-x="${x}">${LB[x]}</button>`).join('')}</div>`;
+function leaves(){const a=[];F().secs.forEach((s,i)=>s.items.forEach((it,j)=>{if(it[3])it[3].forEach((_,m)=>a.push(i+'.'+j+'.'+m));else a.push(i+'.'+j)}));return a}
+function prog(){const L=leaves(),d=L.filter(k=>cur().v[k]).length;document.getElementById('pg').textContent=`Terisi ${d} dari ${L.length} butir`;document.getElementById('pb').style.width=(100*d/L.length)+'%';const ch=document.querySelector('.chips');if(ch){const sc=ch.scrollLeft;ch.outerHTML=nav();document.querySelector('.chips').scrollLeft=sc}}
+const LAB=[['C Dokumen GSP','D Dokumen GA','E Station Mgmt','E GHA','E GSE'],['C Dokumen','D Line Briefing','D Check-In','D Boarding Gate','D Baggage Makeup','D Ramp','D Aerodrome']];
+function nav(){const c=cur(),sk=c.sec===undefined?'A':c.sec,L=leaves();
+const ch=[['A','A Inspector'],['B','B Inspectee'],...LAB[S.f].map((l,i)=>[i,l]),['all','Semua']];
+return `<div class="chips">${ch.map(([k,l])=>{let x='',dn='';if(typeof k=='number'){const a=L.filter(q=>q.split('.')[0]==k),d=a.filter(q=>c.v[q]).length;x=` <small>${d}/${a.length}</small>`;if(a.length&&d==a.length)dn=' done'}
+return `<button class="chip${sk===k?' on':''}${dn}" data-sec="${k}">${l}${x}</button>`}).join('')}</div>`}
+function pn(sk){if(sk==='all')return '';const ks=['A','B',...F().secs.map((_,i)=>i)],i=ks.indexOf(sk);
+return `<div class="seg" style="margin:14px 0">${i>0?`<button class="b" data-sec="${ks[i-1]}">\u25c2 Sebelumnya</button>`:''}${i<ks.length-1?`<button class="b" data-sec="${ks[i+1]}">Berikutnya \u25b8</button>`:''}</div>`}
+function render(){
+const f=F(),c=cur(),h=c.h,sk=c.sec===undefined?'A':c.sec,on=x=>sk==='all'||sk===x;let o=`<div class="top"><h1>Checklist Inspeksi – Operation Quality Control</h1><div class="tabs">${FORMS.map((x,i)=>`<button class="tab ${i==S.f?'on':''}" data-tab="${i}">${x.name}</button>`).join('')}</div><div class="prog"><span id="pg"></span><div class="bar"><i id="pb"></i></div></div>${nav()}</div>`;
+if(on('A')){o+=`<div class="card"><label>Station</label><input data-h="st" value="${esc(h.st||'')}"><label>Inspection Date</label><input type="date" data-h="dt" value="${esc(h.dt||'')}"></div><h2>A. Inspector List</h2>`;
+for(let i=0;i<4;i++)o+=`<div class="card"><h3>Inspector ${i+1}</h3><div class="g3"><div class="w"><label>Name</label><input data-h="i${i}n" value="${esc(h['i'+i+'n']||'')}"></div><div><label>Employee No.</label><input data-h="i${i}e" value="${esc(h['i'+i+'e']||'')}"></div><div><label>Unit</label><input data-h="i${i}u" value="${esc(h['i'+i+'u']||'')}"></div></div></div>`;
+}if(on('B')){o+='<h2>B. Inspectee List</h2>';
+for(let i=0;i<2;i++)o+=`<div class="card"><h3>Inspectee ${i+1}</h3>${HF.map(([k,l])=>`<label>${l}</label><input data-h="p${i}${k}" value="${esc(h['p'+i+k]||'')}">`).join('')}</div>`;
+}f.secs.forEach((s,i)=>{if(!on(i))return;o+=`<h2>${esc(s.t)}</h2><button class="mini" data-all="${i}">Tandai semua Yes</button><button class="mini" data-clr="${i}">Kosongkan bagian ini</button>`;
+s.items.forEach((it,j)=>{const k=i+'.'+j,nt=c.n[k]||'';
+o+=`<div class="it"><div class="q"><span class="n">${j+1}.</span>${esc(it[0])}</div>${it[1]?`<div class="ref">Ref: ${esc(it[1])}</div>`:''}${it[2]?`<div class="ref">${s.k=='d'?'Notes':'Remarks'}: ${esc(it[2])}</div>`:''}`;
+if(it[3])it[3].forEach((t,m)=>{o+=`<div class="sub"><span>${esc(t)}</span>${seg(k+'.'+m,1)}</div>`});else o+=seg(k);
+o+=`<textarea class="nt" rows="1" placeholder="Catatan inspector (opsional)" data-n="${k}">${esc(nt)}</textarea>${phRow(k)}</div>`})});
+if(on('A'))o+=dataCard();o+=pn(sk);o+=`<div class="act"><button data-reset>Reset form</button><button class="p" data-print>Print / Simpan PDF</button></div>`;
+document.getElementById('app').innerHTML=o;prog();const ce=document.querySelector('.chip.on');if(ce)ce.parentNode.scrollLeft=ce.offsetLeft-40}
+document.addEventListener('input',e=>{const t=e.target;if(t.dataset.h!==undefined)cur().h[t.dataset.h]=t.value;else if(t.dataset.n!==undefined)cur().n[t.dataset.n]=t.value;else return;sv()});
+document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;const d=t.dataset,c=cur();
+if(d.tab!==undefined){S.f=+d.tab;sv();render();scrollTo(0,0)}
+else if(d.sec!==undefined){c.sec=isNaN(+d.sec)?d.sec:+d.sec;sv();render();scrollTo(0,0)}
+else if(d.x){const k=d.k;c.v[k]==d.x?delete c.v[k]:c.v[k]=d.x;t.parentNode.querySelectorAll('.b').forEach(b=>b.classList.toggle('on',c.v[k]==b.dataset.x));sv();prog()}
+else if(d.all!==undefined||d.clr!==undefined){const i=d.all!==undefined?d.all:d.clr;leaves().filter(k=>k.split('.')[0]==i).forEach(k=>d.all!==undefined?c.v[k]='Y':delete c.v[k]);sv();const y=scrollY;render();scrollTo(0,y)}
+else if(d.reset!==undefined){if(confirm('Hapus semua isian pada form '+F().name+'?')){S[S.f]={h:{},v:{},n:{}};Object.keys(PH.p).forEach(x=>{if(x.split('|')[0]==S.f)delete PH.p[x]});sv();psv();render()}}
+else if(d.print!==undefined){pr()}
+else if(d.rm){const a=PH.p[d.rm];a.splice(+d.i,1);if(!a.length)delete PH.p[d.rm];psv();const y=scrollY;render();scrollTo(0,y)}
+else if(d.exp!==undefined){exp()}});
+const LOGO='data:image/jpeg;base64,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';
+let PH={p:{}};
+const idb=new Promise(res=>{try{const r=indexedDB.open('stchk',1);r.onupgradeneeded=()=>r.result.createObjectStore('k');r.onsuccess=()=>res(r.result);r.onerror=()=>res(null)}catch(e){res(null)}});
+async function iget(k){const d=await idb;if(!d)return null;return new Promise(r=>{try{const q=d.transaction('k').objectStore('k').get(k);q.onsuccess=()=>r(q.result);q.onerror=()=>r(null)}catch(e){r(null)}})}
+async function iset(k,v){const d=await idb;if(!d)return;try{d.transaction('k','readwrite').objectStore('k').put(v,k)}catch(e){}}
+const psv=()=>iset('ph',PH);
+iget('ph').then(v=>{if(v){PH=v;render()}});
+const pk=k=>S.f+'|'+k;
+function phRow(k){const a=PH.p[pk(k)]||[];return `<div class="ph">${a.map((u,i)=>`<span class="th"><img src="${u}" alt="foto"><button data-rm="${pk(k)}" data-i="${i}">×</button></span>`).join('')}<label class="mini">📷 Foto temuan<input type="file" accept="image/*" hidden data-ph="${k}"></label></div>`}
+function dataCard(){return `<div class="card"><h3>Data</h3><div class="ref">Simpan cadangan inspeksi (termasuk foto) ke file, atau muat kembali dari file.</div><div class="seg"><button class="b" data-exp>Simpan data (.json)</button><label class="b" style="text-align:center">Muat data<input type="file" accept=".json,application/json" hidden data-imp></label></div></div>`}
+function shrink(file,max,png){return new Promise((res,rej)=>{const im=new Image(),u=URL.createObjectURL(file);im.onload=()=>{const s=Math.min(1,max/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*s;c.height=im.height*s;c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);res(c.toDataURL(png?'image/png':'image/jpeg',.72))};im.onerror=rej;im.src=u})}
+document.addEventListener('change',async e=>{const t=e.target,f=t.files&&t.files[0];if(!f)return;
+try{
+if(t.dataset.ph!==undefined){const u=await shrink(f,1100),key=pk(t.dataset.ph);(PH.p[key]=PH.p[key]||[]).push(u);await psv();const y=scrollY;render();scrollTo(0,y)}
+else if(t.dataset.imp!==undefined){const j=JSON.parse(await f.text());if(!j.S)throw 0;S=j.S;PH.p=j.photos||{};sv();await psv();render();alert('Data dimuat.')}
+}catch(x){alert('Gagal memproses file.')}t.value=''});
+async function exp(){const c=cur().h,name='inspeksi-'+(c.st||'station').replace(/[^\w-]+/g,'_')+'-'+(c.dt||'')+'.json',data=JSON.stringify({S,photos:PH.p});
+const dl=window.claude?await claude.use('downloads'):null;
+try{if(dl)await dl.save({filename:name,data});else{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type:'application/json'}));a.download=name;document.body.appendChild(a);a.click();a.remove()}}catch(e){if(!e||e.code!=='declined')alert('Gagal menyimpan file.')}}
+function pr(){const f=F(),c=cur(),h=c.h,E=s=>esc(s||'');
+const mk=k=>['Y','N','A'].map(x=>`<td class="c">${c.v[k]==x?'✔':''}</td>`).join('');
+const cg=a=>'<colgroup>'+a.map(w=>`<col style="width:${w}%">`).join('')+'</colgroup>';
+let o=`<div class="hd"><img src="${LOGO}" style="height:38px;margin-bottom:2px"><b class="tt">${f.title}</b><b>OPERATION QUALITY CONTROL</b><b>JKTDOQGA</b></div>`;
+o+=`<table>${cg([42,58])}<tr><td class="l">Station</td><td>${E(h.st)}</td></tr><tr><td class="l">Inspection Date</td><td>${E(h.dt)}</td></tr></table><h4>A. Inspector List</h4><table>${cg([4,39,26,31])}<tr><th>No.</th><th>Name</th><th>Employee No.</th><th>Unit</th></tr>`;
+for(let i=0;i<4;i++)o+=`<tr><td class="no">${i+1}.</td><td>${E(h['i'+i+'n'])}</td><td>${E(h['i'+i+'e'])}</td><td>${E(h['i'+i+'u'])}</td></tr>`;
+o+='</table><h4>B. Inspectee List</h4>';
+for(let i=0;i<2;i++)o+=`<table>${cg([4,39,57])}${HF.map(([k,l],r)=>`<tr>${r?'':`<td class="no" rowspan="5">${i+1}.</td>`}<td class="l">${l}</td><td>${E(h['p'+i+k])}</td></tr>`).join('')}</table>`;
+let last='';
+f.secs.forEach((s,i)=>{const d=s.k=='d',pb=(S.f==0&&i==2)||(S.f==1&&(i==2||i==4)),p=s.t.split(' – '),hd=p.length>1?p[0]:(/^[A-Z]\. /.test(s.t)?s.t:''),bd=p.length>1?p[1]:(hd?'':s.t);
+o+=`<div${pb?' style="page-break-before:always"':''}>`;
+if(hd&&hd!=last)o+=`<h4>${esc(hd)}</h4>`;if(hd)last=hd;
+if(bd)o+=`<div class="band">${esc(bd)}</div>`;
+o+=`<div class="fl">Fill the questions table with cross symbol (X)</div><table>${cg(d?[4.5,50,5.5,5.5,5.5,29]:[4.5,36,17,5,5,5,27.5])}<tr><th>No.</th><th>${d?'Documents':'Performance Measure'}</th>${d?'':'<th>Reference</th>'}<th>Yes</th><th>No</th><th>N/A</th><th>${d?'Notes':'Remarks'}</th></tr>`;
+s.items.forEach((it,j)=>{const k=i+'.'+j,nt=[it[2],c.n[k]].filter(Boolean).join('\n'),ns=it[3]?'<td></td><td></td><td></td>':mk(k);
+o+=`<tr><td class="no">${j+1}.</td><td class="pre">${esc(it[0])}</td>${d?'':`<td class="pre">${esc(it[1])}</td>`}${ns}<td class="pre">${esc(nt)}</td></tr>`;
+if(it[3])it[3].forEach((t,q)=>{o+=`<tr><td></td><td style="padding-left:12px">${esc(t)}</td>${d?'':'<td></td>'}${mk(k+'.'+q)}<td></td></tr>`})});o+='</table></div>'});
+const pp=[];f.secs.forEach((s,i)=>s.items.forEach((it,j)=>(PH.p[S.f+'|'+i+'.'+j]||[]).forEach(u=>pp.push([s.t,j+1,it[0],u]))));
+if(pp.length)o+='<h4 style="page-break-before:always">Lampiran Foto Temuan</h4>'+pp.map(x=>`<div style="display:inline-block;width:48%;vertical-align:top;margin:0 1% 8px;page-break-inside:avoid;font-size:8pt"><img src="${x[3]}" style="width:100%"><div>${esc(x[0])} – No. ${x[1]}: ${esc(x[2].slice(0,90))}</div></div>`).join('');
+o+=`<div class="ft"><span>15 Sep 2025</span><span>OPERATION QUALITY CONTROL</span><span>REV. 04</span></div>`;
+document.getElementById('pv').innerHTML=o;setTimeout(()=>window.print(),500)}
+render();
+</script></body></html>
